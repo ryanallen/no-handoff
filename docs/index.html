@@ -21,43 +21,41 @@
   <meta name="twitter:image:alt" content="No Handoff. Learn to ship better software with AI. A mountain sketch becomes a finished illustration.">
   <meta property="og:url" content="https://no-handoff.com/">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=course">
-  <script defer src="app.js?v=practice"></script>
+  <link rel="stylesheet" href="style.css?v=alpine">
+  <script defer src="app.js?v=alpine"></script>
 </head>
 <body>
-  <header><div class="wrap bar">
-    <a class="brand" href="./"><img src="icon.png" width="38" height="38" alt="">No Handoff</a>
-    <a class="jump" href="#outline">Course outline <span aria-hidden="true">↓</span></a>
+  <header><div class="wrap flex between">
+    <a class="brand" href="./"><span class="mark-art"><img src="icon.png" alt=""><svg aria-hidden="true" viewBox="0 0 256 256"><path d="M62 192V111C62 89 85 82 99 101L152 168C165 185 180 181 180 164V96" fill="none" stroke="currentColor" stroke-width="30"/><g><path d="M-25 4Q-34 4-29-4L-6-33Q0-40 6-33L29-4Q34 4 25 4Z" fill="currentColor"/></g></svg></span>No Handoff</a>
+    <a class="jump link" href="#outline">Course outline <span aria-hidden="true">↓</span></a>
   </div></header>
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
       <div>
-        <h1 id="title">Learn to ship<br>better software<br><em>with AI.</em></h1>
+        <p class="tag kicker">No Handoff</p>
+ <h1 id="title"><span class="headline-line">Learn to ship</span><br><span class="headline-line">better software</span><br><span class="headline-line blue">with AI.</span></h1>
         <p class="intro">See how OpenAI explores unfamiliar code, Anthropic builds prototypes, and Spotify runs coding agents in the background. Try it on your own project.</p>
         <form id="signup" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdtffTDe4AjfNEMwVXpG5q96uXDeMc6fnwVlKpqr90_KXnvzg/formResponse">
           <div class="fields">
             <label class="sr" for="email">Email address</label>
             <input id="email" name="entry.1789323746" type="email" required autocomplete="email" maxlength="254" placeholder="Your email address" pattern=".+@.+[.].+" aria-describedby="status">
             <input name="website" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
-            <button>Join the list <span aria-hidden="true">→</span></button>
+            <button class="action">Join the list <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </div>
-          <p id="status" role="status">I’ll email you with details on how to join the course.</p>
+          <p id="status" role="status">Get an email when the course opens.</p>
         </form>
       </div>
-      <figure>
-        <div class="labels" aria-hidden="true">
-          <span><svg viewBox="0 0 24 24"><path d="m3 3 14 4 2 9-3 3-9-2L3 3Zm0 0 8 8m4 9 5-5 2 2-5 5z"/></svg>Wireframe</span>
-          <span><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>Working UI</span>
-        </div>
-        <div class="scene">
-          <img src="mountains.webp" width="1500" height="810" alt="A red sun above snowy peaks and a blue pine forest">
-          <img class="wire" src="wireframe.webp" width="1500" height="810" alt="">
-          <input type="range" aria-label="Compare the wireframe with the finished illustration" value="34" min="0" max="100">
-          <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
-        </div>
-        <figcaption>Drag the slider to compare.</figcaption>
-      </figure>
-    </section>
+      <div class="stage">
+ <span aria-hidden="true" class="plus p1">+</span><span aria-hidden="true" class="plus p2">+</span><span aria-hidden="true" class="plus p3">+</span><span aria-hidden="true" class="plus p4">+</span>
+ <canvas class="effects" aria-hidden="true" width="1" height="1"></canvas>
+ <div class="compare">
+ <button class="figurelabel" data-cut="100"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 14 4 2 9-3 3-9-2L3 3Zm0 0 8 8m4 9 5-5 2 2-5 5zM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> Wireframe</button><button class="figurelabel right" data-cut="0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg> Working UI</button>
+ <div class="scene"><canvas class="art" aria-label="A red sun behind snowcapped blue mountains" role="img"></canvas>
+ <div class="caption"><div><strong>Alpine study</strong><small id="saveStatus" role="status">Landscape series</small></div><button id="trySave" class="primary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z"/></svg>Save</button></div></div>
+ <div class="wire" aria-hidden="true"><canvas class="art"></canvas><div class="skeleton"><i></i><i></i></div></div>
+ <input class="slider" aria-label="Compare wireframe and working interface" type="range" step="0.01" value="37" min="0" max="100">
+ <div class="divider"><span class="knob"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+ </div><div class="try-hint"><span>Try Save.</span><button hidden class="link blue" id="resetSave">Reset demo</button></div></div></section>
     <section class="research" aria-labelledby="research-title">
      <h2 id="research-title">AI in practice</h2>
      <div class="providers" tabindex="0" role="group" aria-labelledby="research-title" aria-description="Drag or use the arrow keys to move. Press Space to pause or resume."><div class="providers-track"><ul>
@@ -73,34 +71,239 @@
       <li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Stripe, coding agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/stripe.svg" draggable="false" alt="Stripe" style="width:84px"></span><span>Coding agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 20 · Lesson 106</span></li>
      </ul></div></div>
      </section>
-    <section id="outline" aria-labelledby="heading">
-      <div class="bar"><h2 id="heading">Course outline</h2><span>24 chapters · 127 lessons</span></div>
-      <details>
-        <summary><img src="1.svg" width="68" height="56" alt=""><span>Foundations</span><small>3 chapters</small></summary>
-        <ol start="1"><li>Set up your tools</li><li>Build your first demo</li><li>Teach your agent a skill</li></ol>
-      </details>
-      <details>
-        <summary><img src="2.svg" width="68" height="56" alt=""><span>Product management</span><small>5 chapters</small></summary>
-        <ol start="4"><li>Try the idea by hand</li><li>Choose what to work on</li><li>Find where people get stuck</li><li>Reproduce the problem</li><li>Choose a fix</li></ol>
-      </details>
-      <details>
-        <summary><img src="3.svg" width="68" height="56" alt=""><span>Product design</span><small>4 chapters</small></summary>
-        <ol start="9"><li>Design the change</li><li>Make a working preview</li><li>Try the preview</li><li>Try an AI suggestion</li></ol>
-      </details>
-      <details>
-        <summary><img src="4.svg" width="68" height="56" alt=""><span>Engineering</span><small>5 chapters</small></summary>
-        <ol start="13"><li>Follow a click</li><li>Plan the change</li><li>Build and test</li><li>Review the build</li><li>Rehearse a release</li></ol>
-      </details>
-      <details>
-        <summary><img src="5.svg" width="68" height="56" alt=""><span>Measurement and delivery</span><small>2 chapters</small></summary>
-        <ol start="18"><li>Measure the result</li><li>Show your work</li></ol>
-      </details>
-      <details>
-        <summary><img src="6.svg" width="68" height="56" alt=""><span>Automation</span><small>5 chapters</small></summary>
-        <ol start="20"><li>Connect the checks</li><li>Check the reviewer</li><li>Run more than one job</li><li>Run checks on a timer</li><li>Decide what to keep</li></ol>
-      </details>
-    </section>
+    <section id="outline">
+ <div class="heading flex between">
+ <div class="flex"><h2>Course outline</h2><span class="muted" id="tally" role="status">6 courses · 24 chapters · 127 lessons</span></div>
+ <div class="outline-tools"><label class="find"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><input id="findLesson" type="search" placeholder="Find a lesson" aria-label="Find a lesson" autocomplete="off"></label>
+ <button class="link" id="expand">Expand all <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 6-6 6 6M6 16l6 6 6-6"></path></svg></button></div></div>
+ <label class="course-jump">Course<select id="courseJump"><option value="">All courses</option><option>Foundations</option><option>Product management</option><option>Product design</option><option>Engineering</option><option>Measurement and delivery</option><option>Automation</option></select></label>
+ <div class="course-heading" data-course="Foundations"><span class="tag">Course 01</span><h2>Foundations</h2><span class="muted">3 chapters · 22 lessons</span></div><details class="chapter" data-chapter="chapter-1" data-course="Foundations">
+   <summary><div><span class="tag">Chapter 01</span><h3>Set up your tools</h3></div>
+   <span class="end flex"><span class="chapter-count">8 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="0"><span class="num">01</span><span>Pick a project</span></div>
+     <div class="row" data-lesson="1"><span class="num">02</span><span>Pick a harness</span></div>
+     <div class="row" data-lesson="2"><span class="num">03</span><span>Set up your AI account</span></div>
+     <div class="row" data-lesson="3"><span class="num">04</span><span>Install your harness</span></div>
+     <div class="row" data-lesson="4"><span class="num">05</span><span>Create a GitHub repo</span></div>
+     <div class="row" data-lesson="5"><span class="num">06</span><span>Open your repo in your harness</span></div>
+     <div class="row" data-lesson="6"><span class="num">07</span><span>Save your project brief</span></div>
+     <div class="row" data-lesson="7"><span class="num">08</span><span>Can your agent see your brief?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-2" data-course="Foundations">
+   <summary><div><span class="tag">Chapter 02</span><h3>Build your first demo</h3></div>
+   <span class="end flex"><span class="chapter-count">9 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="8"><span class="num">09</span><span>Build the first screen</span></div>
+     <div class="row" data-lesson="9"><span class="num">10</span><span>Try it yourself</span></div>
+     <div class="row" data-lesson="10"><span class="num">11</span><span>Push your demo to GitHub</span></div>
+     <div class="row" data-lesson="11"><span class="num">12</span><span>Undo one edit</span></div>
+     <div class="row" data-lesson="12"><span class="num">13</span><span>Try a second case</span></div>
+     <div class="row" data-lesson="13"><span class="num">14</span><span>Write your first ticket</span></div>
+     <div class="row" data-lesson="14"><span class="num">15</span><span>Can you start over without the chat?</span></div>
+     <div class="row" data-lesson="15"><span class="num">16</span><span>Give the next chat a head start</span></div>
+     <div class="row" data-lesson="16"><span class="num">17</span><span>Save the reason for a decision</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-3" data-course="Foundations">
+   <summary><div><span class="tag">Chapter 03</span><h3>Teach your agent a skill</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="17"><span class="num">18</span><span>Make a skill for your tests</span></div>
+     <div class="row" data-lesson="18"><span class="num">19</span><span>Try the skill in a fresh chat</span></div>
+     <div class="row" data-lesson="19"><span class="num">20</span><span>What if the test file is missing?</span></div>
+     <div class="row" data-lesson="20"><span class="num">21</span><span>Keep the skill out of unrelated work</span></div>
+     <div class="row" data-lesson="21"><span class="num">22</span><span>What would you rather skip?</span></div></div>
+  </details><div class="course-heading" data-course="Product management"><span class="tag">Course 02</span><h2>Product management</h2><span class="muted">5 chapters · 26 lessons</span></div><details class="chapter" data-chapter="chapter-22" data-course="Product management">
+   <summary><div><span class="tag">Chapter 04</span><h3>Try the idea by hand</h3></div>
+   <span class="end flex"><span class="chapter-count">4 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="22"><span class="num">23</span><span>How do people do it now?</span></div>
+     <div class="row" data-lesson="23"><span class="num">24</span><span>Would they try it?</span></div>
+     <div class="row" data-lesson="24"><span class="num">25</span><span>Try it by hand</span></div>
+     <div class="row" data-lesson="25"><span class="num">26</span><span>What’s worth building?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-4" data-course="Product management">
+   <summary><div><span class="tag">Chapter 05</span><h3>Choose what to work on</h3></div>
+   <span class="end flex"><span class="chapter-count">4 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="26"><span class="num">27</span><span>Show what you learned</span></div>
+     <div class="row" data-lesson="27"><span class="num">28</span><span>What would change your mind?</span></div>
+     <div class="row" data-lesson="28"><span class="num">29</span><span>What would stop you?</span></div>
+     <div class="row" data-lesson="29"><span class="num">30</span><span>Set a goal for the week</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-5" data-course="Product management">
+   <summary><div><span class="tag">Chapter 06</span><h3>Find where people get stuck</h3></div>
+   <span class="end flex"><span class="chapter-count">8 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="30"><span class="num">31</span><span>Decide what counts</span></div>
+     <div class="row" data-lesson="31"><span class="num">32</span><span>Record what happened</span></div>
+     <div class="row" data-lesson="32"><span class="num">33</span><span>Count a retry once</span></div>
+     <div class="row" data-lesson="33"><span class="num">34</span><span>Find the unfinished attempt</span></div>
+     <div class="row" data-lesson="34"><span class="num">35</span><span>Where did you get stuck?</span></div>
+     <div class="row" data-lesson="35"><span class="num">36</span><span>What did you expect?</span></div>
+     <div class="row" data-lesson="36"><span class="num">37</span><span>Which failures go together?</span></div>
+     <div class="row" data-lesson="37"><span class="num">38</span><span>Do you need another ticket?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-6" data-course="Product management">
+   <summary><div><span class="tag">Chapter 07</span><h3>Reproduce the problem</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="38"><span class="num">39</span><span>Make the problem happen again</span></div>
+     <div class="row" data-lesson="39"><span class="num">40</span><span>Who can answer the question?</span></div>
+     <div class="row" data-lesson="40"><span class="num">41</span><span>Follow a click into the code</span></div>
+     <div class="row" data-lesson="41"><span class="num">42</span><span>Change one thing at a time</span></div>
+     <div class="row" data-lesson="42"><span class="num">43</span><span>Check the explanation</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-7" data-course="Product management">
+   <summary><div><span class="tag">Chapter 08</span><h3>Choose a fix</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="43"><span class="num">44</span><span>Compare two ways to do it</span></div>
+     <div class="row" data-lesson="44"><span class="num">45</span><span>Try the case most likely to fail</span></div>
+     <div class="row" data-lesson="45"><span class="num">46</span><span>Describe the change in one page</span></div>
+     <div class="row" data-lesson="46"><span class="num">47</span><span>Pick between two fixes</span></div>
+     <div class="row" data-lesson="47"><span class="num">48</span><span>Try to talk yourself out of it</span></div></div>
+  </details><div class="course-heading" data-course="Product design"><span class="tag">Course 03</span><h2>Product design</h2><span class="muted">4 chapters · 20 lessons</span></div><details class="chapter" data-chapter="chapter-8" data-course="Product design">
+   <summary><div><span class="tag">Chapter 09</span><h3>Design the change</h3></div>
+   <span class="end flex"><span class="chapter-count">6 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="48"><span class="num">49</span><span>Skip a step</span></div>
+     <div class="row" data-lesson="49"><span class="num">50</span><span>Can you find the button?</span></div>
+     <div class="row" data-lesson="50"><span class="num">51</span><span>Reuse a component</span></div>
+     <div class="row" data-lesson="51"><span class="num">52</span><span>Pick a reference</span></div>
+     <div class="row" data-lesson="52"><span class="num">53</span><span>Fix the spacing in a copy</span></div>
+     <div class="row" data-lesson="53"><span class="num">54</span><span>What does that color mean?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-9" data-course="Product design">
+   <summary><div><span class="tag">Chapter 10</span><h3>Make a working preview</h3></div>
+   <span class="end flex"><span class="chapter-count">4 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="54"><span class="num">55</span><span>Preview a failure</span></div>
+     <div class="row" data-lesson="55"><span class="num">56</span><span>Show the agent where to look</span></div>
+     <div class="row" data-lesson="56"><span class="num">57</span><span>Check the other places it shows up</span></div>
+     <div class="row" data-lesson="57"><span class="num">58</span><span>How much needs to work?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-10" data-course="Product design">
+   <summary><div><span class="tag">Chapter 11</span><h3>Try the preview</h3></div>
+   <span class="end flex"><span class="chapter-count">8 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="58"><span class="num">59</span><span>Will anyone notice the change?</span></div>
+     <div class="row" data-lesson="59"><span class="num">60</span><span>Make the next click obvious</span></div>
+     <div class="row" data-lesson="60"><span class="num">61</span><span>What can you take out?</span></div>
+     <div class="row" data-lesson="61"><span class="num">62</span><span>Give someone a way back</span></div>
+     <div class="row" data-lesson="62"><span class="num">63</span><span>Put both designs side by side</span></div>
+     <div class="row" data-lesson="63"><span class="num">64</span><span>Watch someone try it</span></div>
+     <div class="row" data-lesson="64"><span class="num">65</span><span>Can someone else get the same result?</span></div>
+     <div class="row" data-lesson="65"><span class="num">66</span><span>Write a ticket for the build</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-11" data-course="Product design">
+   <summary><div><span class="tag">Chapter 12</span><h3>Try an AI suggestion</h3></div>
+   <span class="end flex"><span class="chapter-count">2 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="66"><span class="num">67</span><span>Would AI help here?</span></div>
+     <div class="row" data-lesson="67"><span class="num">68</span><span>What if the suggestion is wrong?</span></div></div>
+  </details><div class="course-heading" data-course="Engineering"><span class="tag">Course 04</span><h2>Engineering</h2><span class="muted">5 chapters · 25 lessons</span></div><details class="chapter" data-chapter="chapter-23" data-course="Engineering">
+   <summary><div><span class="tag">Chapter 13</span><h3>Follow a click</h3></div>
+   <span class="end flex"><span class="chapter-count">4 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="68"><span class="num">69</span><span>When is the job done?</span></div>
+     <div class="row" data-lesson="69"><span class="num">70</span><span>Does it send a request?</span></div>
+     <div class="row" data-lesson="70"><span class="num">71</span><span>What survives a refresh?</span></div>
+     <div class="row" data-lesson="71"><span class="num">72</span><span>Why do the two copies look different?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-12" data-course="Engineering">
+   <summary><div><span class="tag">Chapter 14</span><h3>Plan the change</h3></div>
+   <span class="end flex"><span class="chapter-count">6 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="72"><span class="num">73</span><span>Write the pass rule</span></div>
+     <div class="row" data-lesson="73"><span class="num">74</span><span>Save the starting point</span></div>
+     <div class="row" data-lesson="74"><span class="num">75</span><span>Try losing the reply</span></div>
+     <div class="row" data-lesson="75"><span class="num">76</span><span>Find the hole in the plan</span></div>
+     <div class="row" data-lesson="76"><span class="num">77</span><span>Make a test that can fail</span></div>
+     <div class="row" data-lesson="77"><span class="num">78</span><span>Protect the expected result</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-13" data-course="Engineering">
+   <summary><div><span class="tag">Chapter 15</span><h3>Build and test</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="78"><span class="num">79</span><span>Does the order matter?</span></div>
+     <div class="row" data-lesson="79"><span class="num">80</span><span>Build the change</span></div>
+     <div class="row" data-lesson="80"><span class="num">81</span><span>What if the first click finishes last?</span></div>
+     <div class="row" data-lesson="81"><span class="num">82</span><span>Can the test catch a mistake?</span></div>
+     <div class="row" data-lesson="82"><span class="num">83</span><span>What’s still pretend?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-14" data-course="Engineering">
+   <summary><div><span class="tag">Chapter 16</span><h3>Review the build</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="83"><span class="num">84</span><span>Compare the build with the design</span></div>
+     <div class="row" data-lesson="84"><span class="num">85</span><span>Get a second look</span></div>
+     <div class="row" data-lesson="85"><span class="num">86</span><span>Which comments need a fix?</span></div>
+     <div class="row" data-lesson="86"><span class="num">87</span><span>Catch a broken layout</span></div>
+     <div class="row" data-lesson="87"><span class="num">88</span><span>Look past the total</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-15" data-course="Engineering">
+   <summary><div><span class="tag">Chapter 17</span><h3>Rehearse a release</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="88"><span class="num">89</span><span>Decide when to hold the release</span></div>
+     <div class="row" data-lesson="89"><span class="num">90</span><span>What would you lose by going back?</span></div>
+     <div class="row" data-lesson="90"><span class="num">91</span><span>Make a commit you can recognize</span></div>
+     <div class="row" data-lesson="91"><span class="num">92</span><span>Run the release locally</span></div>
+     <div class="row" data-lesson="92"><span class="num">93</span><span>Practice going back</span></div></div>
+  </details><div class="course-heading" data-course="Measurement and delivery"><span class="tag">Course 05</span><h2>Measurement and delivery</h2><span class="muted">2 chapters · 12 lessons</span></div><details class="chapter" data-chapter="chapter-16" data-course="Measurement and delivery">
+   <summary><div><span class="tag">Chapter 18</span><h3>Measure the result</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="93"><span class="num">94</span><span>Which build did you measure?</span></div>
+     <div class="row" data-lesson="94"><span class="num">95</span><span>Start with a small trial</span></div>
+     <div class="row" data-lesson="95"><span class="num">96</span><span>Did the retry work?</span></div>
+     <div class="row" data-lesson="96"><span class="num">97</span><span>Which results changed?</span></div>
+     <div class="row" data-lesson="97"><span class="num">98</span><span>Catch a problem that comes back</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-17" data-course="Measurement and delivery">
+   <summary><div><span class="tag">Chapter 19</span><h3>Show your work</h3></div>
+   <span class="end flex"><span class="chapter-count">7 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="98"><span class="num">99</span><span>Finish one change</span></div>
+     <div class="row" data-lesson="99"><span class="num">100</span><span>Give a demo somebody can repeat</span></div>
+     <div class="row" data-lesson="100"><span class="num">101</span><span>Count the outcome once</span></div>
+     <div class="row" data-lesson="101"><span class="num">102</span><span>Can you back up that claim?</span></div>
+     <div class="row" data-lesson="102"><span class="num">103</span><span>Explain the fix</span></div>
+     <div class="row" data-lesson="103"><span class="num">104</span><span>Can someone else run it?</span></div>
+     <div class="row" data-lesson="104"><span class="num">105</span><span>Stop making the same correction</span></div></div>
+  </details><div class="course-heading" data-course="Automation"><span class="tag">Course 06</span><h2>Automation</h2><span class="muted">5 chapters · 22 lessons</span></div><details class="chapter" data-chapter="chapter-18" data-course="Automation">
+   <summary><div><span class="tag">Chapter 20</span><h3>Connect the checks</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="105"><span class="num">106</span><span>Turn test results into a report</span></div>
+     <div class="row" data-lesson="106"><span class="num">107</span><span>Is this the right file?</span></div>
+     <div class="row" data-lesson="107"><span class="num">108</span><span>Leave the input alone</span></div>
+     <div class="row" data-lesson="108"><span class="num">109</span><span>Catch the mistake earlier</span></div>
+     <div class="row" data-lesson="109"><span class="num">110</span><span>Test the proposed repair</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-19" data-course="Automation">
+   <summary><div><span class="tag">Chapter 21</span><h3>Check the reviewer</h3></div>
+   <span class="end flex"><span class="chapter-count">4 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="110"><span class="num">111</span><span>Can a nice report hide a failure?</span></div>
+     <div class="row" data-lesson="111"><span class="num">112</span><span>Check the reviewer</span></div>
+     <div class="row" data-lesson="112"><span class="num">113</span><span>Did it just get lucky?</span></div>
+     <div class="row" data-lesson="113"><span class="num">114</span><span>Pick a model for the job</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-20" data-course="Automation">
+   <summary><div><span class="tag">Chapter 22</span><h3>Run more than one job</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="114"><span class="num">115</span><span>Where does the run stall?</span></div>
+     <div class="row" data-lesson="115"><span class="num">116</span><span>Keep two jobs out of each other’s files</span></div>
+     <div class="row" data-lesson="116"><span class="num">117</span><span>Stop a pointless retry</span></div>
+     <div class="row" data-lesson="117"><span class="num">118</span><span>Find the first broken step</span></div>
+     <div class="row" data-lesson="118"><span class="num">119</span><span>What can run on its own?</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-24" data-course="Automation">
+   <summary><div><span class="tag">Chapter 23</span><h3>Run checks on a timer</h3></div>
+   <span class="end flex"><span class="chapter-count">5 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="119"><span class="num">120</span><span>Write one report per run</span></div>
+     <div class="row" data-lesson="120"><span class="num">121</span><span>Put a check on a timer</span></div>
+     <div class="row" data-lesson="121"><span class="num">122</span><span>Pick up where it stopped</span></div>
+     <div class="row" data-lesson="122"><span class="num">123</span><span>Notice when nothing runs</span></div>
+     <div class="row" data-lesson="123"><span class="num">124</span><span>Shut it down cleanly</span></div></div>
+  </details><details class="chapter" data-chapter="chapter-21" data-course="Automation">
+   <summary><div><span class="tag">Chapter 24</span><h3>Decide what to keep</h3></div>
+   <span class="end flex"><span class="chapter-count">3 lessons</span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></svg></span></summary>
+   <div class="rows">
+     <div class="row" data-lesson="124"><span class="num">125</span><span>What does a good report cost?</span></div>
+     <div class="row" data-lesson="125"><span class="num">126</span><span>Is the next job worth doing?</span></div>
+     <div class="row" data-lesson="126"><span class="num">127</span><span>Would you use it again?</span></div></div>
+  </details>
+ <div class="empty" hidden="">No lessons found. <button class="link blue">Clear search</button></div>
+ </section>
   </main>
-  <footer class="wrap bar"><a class="jump" href="#email">Join the list <span aria-hidden="true">↑</span></a></footer>
+  <footer class="wrap flex between"><a class="jump link" href="#email">Join the list <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
