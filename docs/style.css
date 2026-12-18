@@ -1,4 +1,4 @@
-﻿:root{--paper:#faf9f4;--ink:#18191a;--blue:#192ff3;--muted:#5b5c60;--line:#d9d9d2}
+:root{--paper:#faf9f4;--ink:#18191a;--blue:#192ff3;--muted:#5b5c60;--line:#d9d9d2}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif}
 h1,h2,figure,p{margin:0}
@@ -48,6 +48,25 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .divider{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;background:var(--blue);transform:translateX(-50%)}
 .divider span{display:grid;place-items:center;width:44px;height:44px;border:3px solid white;border-radius:50%;background:var(--blue);color:white;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 3px 10px #06194f52}
 figcaption{text-align:center;margin-top:14px}
+.research{border-top:1px solid var(--line);padding:28px 0 34px}
+.research h2{line-height:1.1;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.04em;font-weight:600;text-align:center}
+.providers{margin-top:20px;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.providers{cursor:grab}
+.providers a{cursor:pointer;text-decoration:none}
+.providers li{display:flex;flex-direction:column;align-items:center}
+.providers .related-lesson{margin-top:2px;font:400 11px/1.4 "Cascadia Mono",Consolas,monospace;color:#717277;white-space:nowrap}
+.providers.dragging,.providers.dragging a{cursor:grabbing}
+.providers-track{display:flex;width:max-content;will-change:transform}
+.providers ul{list-style:none;display:flex;flex:none;align-items:center;padding:0;margin:0}
+.providers li{width:clamp(174px,15vw,215px)}
+.providers a{display:grid;justify-items:center;gap:8px;font:500 13px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:var(--muted);padding:4px 0;-webkit-user-drag:none}
+.provider-logo{height:44px;display:grid;align-items:center}
+.provider-logo img{display:block;grid-area:1/1;max-width:none;pointer-events:none;filter:brightness(0);opacity:.87;transition:filter .2s,opacity .2s}
+.provider-logo img[src$="openai.svg"]{margin-block:-15px}
+.providers a:focus-visible{outline-offset:-2px}
+.providers:not(.dragging) a:is(:hover,:focus-visible){color:var(--blue)}
+.providers:not(.dragging) a:is(:hover,:focus-visible) img{filter:none;opacity:1}
+@media(max-width:600px){.research{padding:18px 0 24px}.providers{margin-top:12px}.research h2{font-size:14px}}
 #outline{border-top:1px solid var(--ink)}
 #outline .bar{padding:42px 0 28px}
 h2{font-size:clamp(32px,3.3vw,46px)}
@@ -60,8 +79,8 @@ summary small{margin-left:auto;font:15px/1.4 Arial,sans-serif;letter-spacing:0}
 summary::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 5px 0;flex:none}
 details[open] summary::after{transform:rotate(225deg);margin-top:8px}
 ol{padding:0 0 14px 96px;margin:0;list-style-position:inside}
-li{border-top:1px solid var(--line);padding:14px 0;font-size:18px;letter-spacing:-.025em}
-li::marker{color:var(--muted);font:14px Consolas,monospace}
+ol li{border-top:1px solid var(--line);padding:14px 0;font-size:18px;letter-spacing:-.025em}
+ol li::marker{color:var(--muted);font:14px Consolas,monospace}
 @media(max-width:940px){
   .hero{grid-template-columns:1.1fr 1fr;gap:4%}
   button{gap:8px;padding:0 14px}
@@ -87,7 +106,7 @@ li::marker{color:var(--muted);font:14px Consolas,monospace}
   summary small{display:none}
   summary::after{margin-left:auto}
   ol{padding-left:0}
-  li{font-size:16px}
+  ol li{font-size:16px}
 }
 @media(max-width:430px){
   .fields{display:grid;grid-template-columns:1fr}
