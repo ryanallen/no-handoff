@@ -671,7 +671,6 @@ function shapeMotion(summary){
  summary.onblur=()=>{focused=false}
  return play
 }
-let searchIndex
 // The letter positions come from the rendered heading, including its tracking.
 function assembleHeadline(title,animate){
  const lines=[...title.querySelectorAll('.headline-line')]
@@ -857,7 +856,7 @@ function courseMotion(intro,plays){
       {strokeDasharray:String(len),strokeDashoffset:0,fillOpacity:1}],800,delay+n*24)
     })
    }
-   const text=shape?el.querySelectorAll('div>*,.end'):el.children
+   const text=shape?el.querySelectorAll('span,small'):el.children
    Array.from(text).forEach((part,i)=>drawIn(part,[{opacity:0,transform:'translateY(13px)'},{opacity:1,transform:'none'}],540,delay+i*58))
   }
  },{threshold:.05})
@@ -901,103 +900,34 @@ function courseMotion(intro,plays){
  return ()=>{events.abort();reset()}
 }
 function mountOutline(){
- const chaptersUI=[...document.querySelectorAll('.chapter')],plays=new Map()
- for(const chapter of chaptersUI){
-  chapter.querySelector('summary').insertAdjacentHTML('afterbegin',shape(chapter.dataset.chapter))
- }
- const totals=document.querySelectorAll('.course-heading').length+' courses · '+chaptersUI.length+' chapters · '+document.querySelectorAll('.chapter .row').length+' lessons'
- const input=$('#findLesson'),expand=$('#expand'),tally=$('#tally')
- const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
- const animations=new Map()
- let previous,allOpen
- const visible=()=>chaptersUI.filter(d=>!d.hidden)
- const expanded=()=>visible().every(d=>d.open&&!d.dataset.closing)
- function label(){
-  const open=expanded()
-  expand.hidden=!visible().length
-  if(allOpen===open)return
-  allOpen=open
-  expand.innerHTML=open?'Collapse all '+icon('collapse'):'Expand all '+icon('expand')
- }
- function reveal(d,open,animate=true){
-  const active=animations.get(d)
-  if(!active&&d.open===open)return
-  const motion=animate&&!reducedMotion.matches&&!d.hidden
-  const rows=d.querySelector('.rows')
-  const start=motion&&d.open?rows.getBoundingClientRect().height:0
-  const opacity=motion&&d.open?getComputedStyle(rows).opacity:0
-  if(active){active.onfinish=null;active.cancel();animations.delete(d)}
-  delete d.dataset.closing
-  if(!motion){d.open=open;return}
-  d.open=true
-  if(!open)d.dataset.closing='true'
-  const end=open?rows.getBoundingClientRect().height:0
-  const animation=rows.animate([{height:start+'px',opacity},{height:end+'px',opacity:open?1:0}],
-   {duration:open?340:260,easing:'cubic-bezier(.25,.55,.25,1)',fill:'both'})
-  animations.set(d,animation)
-  animation.onfinish=()=>{animations.delete(d);d.open=open;delete d.dataset.closing;animation.cancel();label()}
- }
- chaptersUI.forEach(d=>{
-  const summary=d.querySelector('summary')
+ const plays=new Map()
+ for(const summary of document.querySelectorAll('#outline summary')){
+  summary.insertAdjacentHTML('afterbegin',shape(summary.dataset.art))
   const play=shapeMotion(summary)
   plays.set(summary,play)
+  const course=summary.parentElement
+  const list=course.querySelector('ol')
+  let animation
   summary.onclick=e=>{
-   e.preventDefault()
    play()
-   const open=!d.open||!!d.dataset.closing
-   reveal(d,open)
-   label()
+   if(reducedMotion.matches)return
+   e.preventDefault()
+   const opening=!course.open||course.hasAttribute('data-closing')
+   const start=course.open?list.getBoundingClientRect().height:0
+   const opacity=course.open?getComputedStyle(list).opacity:0
+   animation?.cancel()
+   course.open=true
+   course.toggleAttribute('data-closing',!opening)
+   const end=opening?list.getBoundingClientRect().height:0
+   animation=list.animate([{height:start+'px',opacity},{height:end+'px',opacity:opening?1:0}],
+    {duration:opening?340:260,easing:'cubic-bezier(.25,.55,.25,1)'})
+   animation.onfinish=()=>{
+    course.open=opening
+    course.removeAttribute('data-closing')
+    animation=null
+   }
   }
-  d.ontoggle=label
- })
- expand.onclick=()=>{
-  const open=!expanded()
-  visible().forEach(d=>reveal(d,open))
-  label()
  }
- function filter(){
-  searchIndex??=chaptersUI.flatMap(chapter=>{
-   const title=chapter.querySelector('h3').textContent
-   return Array.from(chapter.querySelectorAll('.row'),row=>normalize([chapter.dataset.course,title,row.lastElementChild.textContent].join(' ')))
-  })
-  const query=normalize(input.value)
-  if(query&&!previous)previous=chaptersUI.map(d=>d.open&&!d.dataset.closing)
-  const terms=query.split(' ')
-  let total=0
-  chaptersUI.forEach((d,c)=>{
-   let count=0
-   d.querySelectorAll('.row').forEach(row=>{
-    row.hidden=!terms.every(term=>searchIndex[row.dataset.lesson].includes(term))
-    if(!row.hidden)count++
-   })
-   d.hidden=!count
-   total+=count
-   const counter=d.querySelector('.chapter-count')
-   counter.dataset.original??=counter.textContent
-   counter.textContent=query?count+(count===1?' match':' matches'):counter.dataset.original
-   reveal(d,query?!!count:previous?.[c]??d.open,false)
-  })
-  document.querySelectorAll('.course-heading').forEach(h=>{
-   h.hidden=!chaptersUI.some(ch=>!ch.hidden&&ch.dataset.course===h.dataset.course)
-  })
-  if(!query)previous=null
-  tally.textContent=query?total+(total===1?' lesson found':' lessons found'):totals
-  $('.empty').hidden=!!total
-  label()
- }
- input.oninput=filter
- $('#courseJump').onchange=e=>{
-  if(!e.target.value)return
-  input.value=''
-  filter()
-  const target=[...document.querySelectorAll('.course-heading')].find(el=>el.dataset.course===e.target.value)
-  target?.scrollIntoView({block:'start'})
-  target?.nextElementSibling.querySelector('summary')?.focus({preventScroll:true})
-  e.target.value=''
- }
- $('.empty button').onclick=()=>{input.value='';filter();input.focus()}
- tally.textContent=totals
- label()
  return plays
 }
 function mountProviders(){
