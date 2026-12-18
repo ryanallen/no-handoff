@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>No Handoff · A course with Ryan Allen</title>
+  <meta name="description" content="Learn to ship better software with AI. Pick a project or bring your own. Sign up to hear how to join Ryan Allen’s No Handoff course.">
+  <meta property="og:title" content="No Handoff · Learn to ship better software with AI">
+  <meta property="og:description" content="Build a project with Ryan Allen, from your first demo to a working release. Sign up for course details.">
+  <meta property="og:image" content="https://ryanallen.com/no-handoff/mountains.webp">
+  <meta property="og:url" content="https://ryanallen.com/no-handoff/">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./"><img src="icon.png" width="38" height="38" alt="">No Handoff</a>
+    <a class="jump" href="#outline">Course outline <span aria-hidden="true">↓</span></a>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="byline">A course with <a href="https://ryanallen.com/">Ryan Allen</a></p>
+        <h1 id="title">Learn to ship<br>better software<br><em>with AI.</em></h1>
+        <p class="intro">Pick a project or bring your own. I’ll walk you through building it with AI, from setting up your tools to shipping your first release.</p>
+        <form id="signup" method="post" action="https://no-handoff-signup.norml.workers.dev/signup">
+          <div class="fields">
+            <label class="sr" for="email">Email address</label>
+            <input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Your email address" pattern=".+@.+[.].+" aria-describedby="status">
+            <input name="website" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <button disabled>Join the list <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="status" role="status"><noscript>Turn on JavaScript to sign up. </noscript>I’ll email you with details on how to join the course.</p>
+        </form>
+      </div>
+      <figure>
+        <div class="labels" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24"><path d="m3 3 14 4 2 9-3 3-9-2L3 3Zm0 0 8 8m4 9 5-5 2 2-5 5z"/></svg>Wireframe</span>
+          <span><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>Working UI</span>
+        </div>
+        <div class="scene">
+          <img src="mountains.webp" width="1500" height="810" alt="A red sun above snowy peaks and a blue pine forest">
+          <img class="wire" src="wireframe.webp" width="1500" height="810" alt="">
+          <input type="range" aria-label="Compare the wireframe with the finished illustration" value="34" min="0" max="100">
+          <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+        </div>
+        <figcaption>Drag the slider to compare.</figcaption>
+      </figure>
+    </section>
+    <section id="outline" aria-labelledby="heading">
+      <div class="bar"><h2 id="heading">Course outline</h2><span>24 chapters · 127 lessons</span></div>
+      <details>
+        <summary><img src="1.svg" width="68" height="56" alt=""><span>Foundations</span><small>3 chapters</small></summary>
+        <ol start="1"><li>Set up your tools</li><li>Build your first demo</li><li>Teach your agent a skill</li></ol>
+      </details>
+      <details>
+        <summary><img src="2.svg" width="68" height="56" alt=""><span>Product management</span><small>5 chapters</small></summary>
+        <ol start="4"><li>Try the idea by hand</li><li>Choose what to work on</li><li>Find where people get stuck</li><li>Reproduce the problem</li><li>Choose a fix</li></ol>
+      </details>
+      <details>
+        <summary><img src="3.svg" width="68" height="56" alt=""><span>Product design</span><small>4 chapters</small></summary>
+        <ol start="9"><li>Design the change</li><li>Make a working preview</li><li>Try the preview</li><li>Try an AI suggestion</li></ol>
+      </details>
+      <details>
+        <summary><img src="4.svg" width="68" height="56" alt=""><span>Engineering</span><small>5 chapters</small></summary>
+        <ol start="13"><li>Follow a click</li><li>Plan the change</li><li>Build and test</li><li>Review the build</li><li>Rehearse a release</li></ol>
+      </details>
+      <details>
+        <summary><img src="5.svg" width="68" height="56" alt=""><span>Measurement and delivery</span><small>2 chapters</small></summary>
+        <ol start="18"><li>Measure the result</li><li>Show your work</li></ol>
+      </details>
+      <details>
+        <summary><img src="6.svg" width="68" height="56" alt=""><span>Automation</span><small>5 chapters</small></summary>
+        <ol start="20"><li>Connect the checks</li><li>Check the reviewer</li><li>Run more than one job</li><li>Run checks on a timer</li><li>Decide what to keep</li></ol>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap bar"><a href="https://ryanallen.com/">Ryan Allen</a><a class="jump" href="#email">Join the list <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
