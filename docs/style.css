@@ -58,9 +58,8 @@ header .wrap{height:82px}
 .divider:before,.divider:after{content:"";position:absolute;left:-4px;width:7px;height:7px;border:1.5px solid var(--blue);background:white}
 .divider:after{bottom:0}
 .knob{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:var(--blue);width:42px;height:42px;border-radius:50%;color:white;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px #142a7660}
-.slider{position:absolute;top:-12px;height:calc(100% + 24px);width:calc(100% + 42px);left:-21px;margin:0;appearance:none;background:transparent;pointer-events:none;cursor:ew-resize;touch-action:none;border-radius:4px}
-.slider::-webkit-slider-thumb{appearance:none;width:42px;height:42px;pointer-events:auto}
-.slider::-moz-range-thumb{width:42px;height:42px;pointer-events:auto;background:transparent;border:none}
+/* The range handles input. The divider draws the only visible thumb. */
+.slider{position:absolute;top:-12px;height:calc(100% + 24px);width:calc(100% + 42px);left:-21px;margin:0;-webkit-appearance:none;appearance:none;opacity:0;-webkit-tap-highlight-color:transparent;cursor:ew-resize;touch-action:none;--offset:37cqi;clip-path:inset(0 calc(100% - var(--offset) - 42px) 0 var(--offset))}
 .effects{position:absolute;top:-5%;left:-2%;width:104%;height:110%;pointer-events:none;z-index:1}
 .divider{z-index:2}
 .bending .divider{background:none}
@@ -119,7 +118,6 @@ ol{overflow:clip}
   ol{padding-left:0}
   ol li{font-size:16px}
 }
-.slider{--offset:37cqi;clip-path:inset(0 calc(100% - var(--offset) - 42px) 0 var(--offset));pointer-events:auto}
 [hidden]{display:none!important}
 @media(max-width:1050px){
  .wrap{width:90%}
