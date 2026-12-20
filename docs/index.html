@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>No Handoff · Learn to ship better software with AI</title>
-  <meta name="description" content="See how OpenAI explores unfamiliar code, Anthropic builds prototypes, and Spotify runs coding agents in the background. Try it on your own project.">
+  <meta name="description" content="We’ll build an appointment scheduler together. You’ll use AI to design the booking flow, build it and test it. See how teams at OpenAI, Anthropic and Spotify use AI in their work.">
   <meta property="og:title" content="No Handoff · Learn to ship better software with AI">
-  <meta property="og:description" content="See how OpenAI explores unfamiliar code, Anthropic builds prototypes, and Spotify runs coding agents in the background. Try it on your own project.">
+  <meta property="og:description" content="We’ll build an appointment scheduler together. You’ll use AI to design the booking flow, build it and test it. See how teams at OpenAI, Anthropic and Spotify use AI in their work.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="No Handoff">
   <meta property="og:image" content="https://no-handoff.com/share.png?v=factory">
@@ -16,13 +16,13 @@
   <meta property="og:image:alt" content="No Handoff. Build an AI software factory. Learn to ship better software with AI. A mountain sketch becomes a finished illustration.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="No Handoff · Learn to ship better software with AI">
-  <meta name="twitter:description" content="See how OpenAI explores unfamiliar code, Anthropic builds prototypes, and Spotify runs coding agents in the background. Try it on your own project.">
+  <meta name="twitter:description" content="We’ll build an appointment scheduler together. You’ll use AI to design the booking flow, build it and test it. See how teams at OpenAI, Anthropic and Spotify use AI in their work.">
   <meta name="twitter:image" content="https://no-handoff.com/share.png?v=factory">
   <meta name="twitter:image:alt" content="No Handoff. Build an AI software factory. Learn to ship better software with AI. A mountain sketch becomes a finished illustration.">
   <meta property="og:url" content="https://no-handoff.com/">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=handle">
-  <script defer src="app.js?v=courses"></script>
+  <link rel="stylesheet" href="style.css?v=booking">
+  <script defer src="app.js?v=booking"></script>
 </head>
 <body>
   <header><div class="wrap flex between">
@@ -34,7 +34,7 @@
       <div>
         <p class="tag kicker">Build an AI software factory</p>
  <h1 id="title"><span class="headline-line">Learn to ship</span><br><span class="headline-line">better software</span><br><span class="headline-line blue">with AI.</span></h1>
-        <p class="intro">See how OpenAI explores unfamiliar code, Anthropic builds prototypes, and Spotify runs coding agents in the background. Try it on your own project.</p>
+        <p class="intro">We’ll build an appointment scheduler together. You’ll use AI to design the booking flow, build it and test it.</p>
         <form id="signup" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdtffTDe4AjfNEMwVXpG5q96uXDeMc6fnwVlKpqr90_KXnvzg/formResponse">
           <div class="fields">
             <label class="sr" for="email">Email address</label>
@@ -49,53 +49,71 @@
  <span aria-hidden="true" class="plus p1">+</span><span aria-hidden="true" class="plus p2">+</span><span aria-hidden="true" class="plus p3">+</span><span aria-hidden="true" class="plus p4">+</span>
  <canvas class="effects" aria-hidden="true" width="1" height="1"></canvas>
  <div class="compare">
+ <div class="illustration">
  <button class="figurelabel" data-cut="100"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 14 4 2 9-3 3-9-2L3 3Zm0 0 8 8m4 9 5-5 2 2-5 5zM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> Wireframe</button><button class="figurelabel right" data-cut="0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg> Working UI</button>
  <div class="scene"><canvas class="art" aria-label="A red sun behind snowcapped blue mountains" role="img"></canvas>
- <div class="caption"><div><strong>Alpine study</strong><small id="saveStatus" role="status">Landscape series</small></div><button id="trySave" class="primary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z"/></svg>Save</button></div></div>
- <div class="wire" aria-hidden="true"><canvas class="art"></canvas><div class="skeleton"><i></i><i></i></div></div>
+ </div>
+ <div class="wire" aria-hidden="true"><canvas class="art"></canvas></div>
  <input class="slider" aria-label="Compare wireframe and working interface" type="range" step="0.01" value="37" min="0" max="100">
  <div class="divider"><span class="knob"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
- </div><div class="try-hint"><span>Try Save.</span><button hidden class="link blue" id="resetSave">Reset demo</button></div></div></section>
+ </div>
+ <section class="booking" aria-labelledby="booking-title">
+  <div class="booking-head"><strong id="booking-title">Tuesday appointments</strong><span>Demo</span></div>
+  <div class="booking-actions">
+   <label><input type="radio" name="demoTime" value="10 AM" autocomplete="off"><span>10 AM</span></label>
+   <label><input type="radio" name="demoTime" value="11 AM" autocomplete="off"><span>11 AM</span></label>
+   <button type="button" class="primary" id="bookTime" disabled>Book</button>
+  </div>
+  <div class="booking-result" hidden>
+   <span id="bookingStatus" role="status"></span>
+   <button type="button" class="link blue" id="resetBooking">Reset demo</button>
+  </div>
+ </section>
+ </div><div class="try-hint"><span>Pick a time and book an appointment.</span></div></div></section>
     <section class="research" aria-labelledby="research-title">
      <h2 id="research-title">AI in practice</h2>
      <div class="providers" tabindex="0" role="group" aria-labelledby="research-title" aria-description="Drag or use the arrow keys to move. Press Space to pause or resume."><div class="providers-track"><ul>
       <li><a href="https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Netflix, agent permissions (opens in a new tab)"><span class="provider-logo"><img src="img/brands/netflix.svg" draggable="false" alt="Netflix" style="width:106px"></span><span>Agent permissions <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 01 · Lesson 06</span></li>
-      <li><a href="https://openai.com/business/learn/how-openai-uses-codex/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="OpenAI, exploring code (opens in a new tab)"><span class="provider-logo"><img src="img/brands/openai.svg" draggable="false" alt="OpenAI" style="width:160px"></span><span>Exploring code <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 07 · Lesson 41</span></li>
-      <li><a href="https://research.google/blog/accelerating-code-migrations-with-ai/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Google, code migrations (opens in a new tab)"><span class="provider-logo"><img src="img/brands/google.svg" draggable="false" alt="Google" style="width:104px"></span><span>Code migrations <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 10 · Lesson 57</span></li>
-      <li><a href="https://engineering.atspotify.com/2025/11/context-engineering-background-coding-agents-part-2" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Spotify, background agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/spotify.svg" draggable="false" alt="Spotify" style="width:116px"></span><span>Background agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 20 · Lesson 108</span></li>
-      <li><a href="https://developer.nvidia.com/blog/ai-native-by-design-lessons-learned-from-building-nvidia-tensorrt-model-connect/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="NVIDIA, agent workflows (opens in a new tab)"><span class="provider-logo"><img src="img/brands/nvidia.svg" draggable="false" alt="NVIDIA" style="width:132px"></span><span>Agent workflows <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 22 · Lesson 116</span></li>
-      <li><a href="https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf#page=17" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Anthropic, design prototypes (opens in a new tab)"><span class="provider-logo"><img src="img/brands/anthropic.svg" draggable="false" alt="Anthropic" style="width:140px"></span><span>Design prototypes <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 10 · Lesson 58</span></li>
-      <li><a href="https://airbnb.tech/infrastructure/accelerating-large-scale-test-migration-with-llms/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Airbnb, test migrations (opens in a new tab)"><span class="provider-logo"><img src="img/brands/airbnb.svg" draggable="false" alt="Airbnb" style="width:107px"></span><span>Test migrations <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 15 · Lesson 79</span></li>
-      <li><a href="https://www.uber.com/us/en/blog/uber-swe-benchmark/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Uber, testing agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/uber.svg" draggable="false" alt="Uber" style="width:77px"></span><span>Testing agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 21 · Lesson 114</span></li>
-      <li><a href="https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Meta, building a product (opens in a new tab)"><span class="provider-logo"><img src="img/brands/meta.svg" draggable="false" alt="Meta" style="width:62px"></span><span>Building a product <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 19 · Lesson 99</span></li>
-      <li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Stripe, coding agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/stripe.svg" draggable="false" alt="Stripe" style="width:84px"></span><span>Coding agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 20 · Lesson 106</span></li>
+      <li><a href="https://openai.com/business/learn/how-openai-uses-codex/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="OpenAI, exploring code (opens in a new tab)"><span class="provider-logo"><img src="img/brands/openai.svg" draggable="false" alt="OpenAI" style="width:160px"></span><span>Exploring code <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 13 · Lesson 25</span></li>
+      <li><a href="https://research.google/blog/accelerating-code-migrations-with-ai/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Google, code migrations (opens in a new tab)"><span class="provider-logo"><img src="img/brands/google.svg" draggable="false" alt="Google" style="width:104px"></span><span>Code migrations <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 16 · Lesson 31</span></li>
+      <li><a href="https://engineering.atspotify.com/2025/11/context-engineering-background-coding-agents-part-2" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Spotify, background agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/spotify.svg" draggable="false" alt="Spotify" style="width:116px"></span><span>Background agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 20 · Lesson 37</span></li>
+      <li><a href="https://developer.nvidia.com/blog/ai-native-by-design-lessons-learned-from-building-nvidia-tensorrt-model-connect/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="NVIDIA, agent workflows (opens in a new tab)"><span class="provider-logo"><img src="img/brands/nvidia.svg" draggable="false" alt="NVIDIA" style="width:132px"></span><span>Agent workflows <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 23 · Lesson 40</span></li>
+      <li><a href="https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf#page=17" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Anthropic, design prototypes (opens in a new tab)"><span class="provider-logo"><img src="img/brands/anthropic.svg" draggable="false" alt="Anthropic" style="width:140px"></span><span>Design prototypes <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 10 · Lesson 22</span></li>
+      <li><a href="https://airbnb.tech/infrastructure/accelerating-large-scale-test-migration-with-llms/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Airbnb, test migrations (opens in a new tab)"><span class="provider-logo"><img src="img/brands/airbnb.svg" draggable="false" alt="Airbnb" style="width:107px"></span><span>Test migrations <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 15 · Lesson 29</span></li>
+      <li><a href="https://www.uber.com/us/en/blog/uber-swe-benchmark/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Uber, testing agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/uber.svg" draggable="false" alt="Uber" style="width:77px"></span><span>Testing agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 21 · Lesson 38</span></li>
+      <li><a href="https://engineering.fb.com/2026/10/15/ml-applications/how-meta-built-forum-ai-native-engineering/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Meta, building a product (opens in a new tab)"><span class="provider-logo"><img src="img/brands/meta.svg" draggable="false" alt="Meta" style="width:62px"></span><span>Building a product <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 24 · Lesson 41</span></li>
+      <li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Stripe, coding agents (opens in a new tab)"><span class="provider-logo"><img src="img/brands/stripe.svg" draggable="false" alt="Stripe" style="width:84px"></span><span>Coding agents <span aria-hidden="true">↗</span></span></a><span class="related-lesson">Ch. 22 · Lesson 39</span></li>
      </ul></div></div>
      </section>
+    <section class="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Do I need coding experience?</h2>
+      <p>No. We’ll help you set up your tools and give you a working app to start with. Follow the steps yourself or use the prompts to ask your AI for help.</p>
+    </section>
     <section id="outline" aria-labelledby="heading">
-      <div class="heading flex between"><h2 id="heading">Course outline</h2><span>24 chapters · 127 lessons</span></div>
+      <div class="heading flex between"><h2 id="heading">Course outline</h2><span>24 chapters · 41 lessons</span></div>
       <details>
         <summary data-art="chapter-1"><span>Foundations</span><small>3 chapters</small></summary>
-        <ol start="1"><li>Set up your tools</li><li>Build your first demo</li><li>Teach your agent a skill</li></ol>
+        <ol start="1"><li>Set up your tools</li><li>Get a working app on screen</li><li>Save your work</li></ol>
       </details>
       <details>
         <summary data-art="chapter-2"><span>Product management</span><small>5 chapters</small></summary>
-        <ol start="4"><li>Try the idea by hand</li><li>Choose what to work on</li><li>Find where people get stuck</li><li>Reproduce the problem</li><li>Choose a fix</li></ol>
+        <ol start="4"><li>Understand the person booking</li><li>Watch someone try it</li><li>Choose a useful outcome</li><li>Choose what to build</li><li>Brief your agent</li></ol>
       </details>
       <details>
         <summary data-art="chapter-3"><span>Product design</span><small>4 chapters</small></summary>
-        <ol start="9"><li>Design the change</li><li>Make a working preview</li><li>Try the preview</li><li>Try an AI suggestion</li></ol>
+        <ol start="9"><li>Sketch the experience</li><li>Make a quick prototype</li><li>Refine the design</li><li>Choose where AI helps</li></ol>
       </details>
       <details>
         <summary data-art="chapter-22"><span>Engineering</span><small>5 chapters</small></summary>
-        <ol start="13"><li>Follow a click</li><li>Plan the change</li><li>Build and test</li><li>Review the build</li><li>Rehearse a release</li></ol>
+        <ol start="13"><li>Read an unfamiliar project</li><li>Plan a small edit</li><li>Build the feature</li><li>Review the result</li><li>Save a version you can share</li></ol>
       </details>
       <details>
         <summary data-art="chapter-4"><span>Measurement and delivery</span><small>2 chapters</small></summary>
-        <ol start="18"><li>Measure the result</li><li>Show your work</li></ol>
+        <ol start="18"><li>See whether it helped</li><li>Show someone what you built</li></ol>
       </details>
       <details>
         <summary data-art="chapter-5"><span>Automation</span><small>5 chapters</small></summary>
-        <ol start="20"><li>Connect the checks</li><li>Check the reviewer</li><li>Run more than one job</li><li>Run checks on a timer</li><li>Decide what to keep</li></ol>
+        <ol start="20"><li>Choose a job to automate</li><li>Teach your agent a routine</li><li>Package the app</li><li>Decide when to share</li><li>Use this on your next project</li></ol>
       </details>
     </section>
   </main>

@@ -33,18 +33,6 @@ form.onsubmit = async event => {
 }
 
 const $=s=>document.querySelector(s)
-const icons={
-inspect:'M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m2-11 11 4-5 2-2 5Z',
-award:'M16 14l2 8-6-3-6 3 2-8M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',
-folder:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
-search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',external:'M6 18 18 6M7 6h11v11',
-right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',down:'m5 9 7 7 7-7',go:'m9 5 7 7-7 7',
-book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
-code:'m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',pen:'m3 3 14 4 2 9-3 3-9-2L3 3Zm0 0 8 8m4 9 5-5 2 2-5 5zM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
-expand:'m6 8 6-6 6 6M6 16l6 6 6-6',collapse:'m6 3 6 6 6-6M6 21l6-6 6 6',check:'m4 12 5 5L20 6',
-bookmark:'M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z',slide:'m9 7-5 5 5 5m6-10 5 5-5 5',
-copy:'M9 8h11v13H9zM5 16H4V3h11v1',download:'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5'}
-function icon(k,w=18){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
 const ridges=[]
 function landscape(canvas,wire=false,edges){
  const w=1500,h=810,c=canvas.getContext('2d')
@@ -346,7 +334,6 @@ function shape(id){
  const paths=mathPaths(name,0).map(d=>'<g><path d="'+d+'"/></g>').join('')
  return '<svg class="shape shape-'+name+'" data-motion="'+name+'" aria-hidden="true" data-curve="" viewBox="0 0 92 76" fill="none" stroke="var(--blue)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.35">'+paths+'</svg>'
 }
-function buttonLabel(state){return icon(state==='saved'?'check':'bookmark',18)+(state==='saved'?'Saved':state==='saving'?'Saving…':state==='error'?'Retry':'Save')}
 function animateComparison(slider,move){
  const card=slider.closest('.compare'),stage=card.parentElement
  const wire=card.querySelector('.wire'),divider=card.querySelector('.divider'),knob=divider.firstElementChild
@@ -358,7 +345,7 @@ function animateComparison(slider,move){
  let id=null,frame=0,last=0,offset=0,rect,w,h,x,y,rest,tail,v,speed,heat,angle,sw,sh,left,top
  function measure(){
   const bounds=canvas.getBoundingClientRect()
-  rect=card.getBoundingClientRect()
+  rect=card.querySelector('.illustration').getBoundingClientRect()
   w=rect.width;h=rect.height;sw=bounds.width;sh=bounds.height
   left=rect.left-bounds.left;top=rect.top-bounds.top
   const scale=Math.min(devicePixelRatio,2)
@@ -1066,27 +1053,46 @@ function mountProviders(){
   reducedMotion.removeEventListener('change',syncMotion)
  }
 }
-async function confirmedSave({render,savePrint}){
- render('saving')
- try{await savePrint();render('saved')}catch{render('error')}
+function mountBooking(slideTo){
+ const choices=$('.booking-actions'),result=$('.booking-result')
+ const book=$('#bookTime'),reset=$('#resetBooking')
+ const status=$('#bookingStatus'),hint=$('.try-hint span')
+ const instruction=hint.textContent
+ const slots=choices.querySelectorAll('input')
+ function clear(){
+  slots.forEach(slot=>slot.checked=false)
+  book.disabled=true
+  status.textContent=''
+  result.hidden=true
+  choices.hidden=false
+  hint.textContent=instruction
+ }
+ clear()
+ choices.onchange=()=>{book.disabled=!choices.querySelector('input:checked')}
+ book.onclick=()=>{
+  const time=choices.querySelector('input:checked')
+  if(!time)return
+  choices.hidden=true
+  result.hidden=false
+  status.textContent='Booked for Tuesday at '+time.value+'.'
+  hint.textContent='This is a practice booking.'
+  slideTo(0)
+  reset.focus({preventScroll:true})
+  if(!reducedMotion.matches)result.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230})
+ }
+ reset.onclick=()=>{
+  clear()
+  slideTo(37)
+  slots[0].focus({preventScroll:true})
+ }
 }
 function home(showIntro){
  const plays=mountOutline()
  const painted=drawLandscape($('.scene canvas'))
  drawLandscape($('.wire canvas'),true)
- const slider=$('.slider'),demo=$('#trySave'),card=$('.compare'),reset=$('#resetSave')
+ const slider=$('.slider'),card=$('.compare')
  const labels=card.querySelectorAll('.figurelabel'),wire=card.querySelector('.wire'),divider=card.querySelector('.divider')
- let tween=0,limit=100,intro=showIntro&&!reducedMotion.matches
- function updateButton(){
-  const covered=slider.valueAsNumber>limit
-  if(demo.inert!==covered)demo.inert=covered
- }
- const comparisonSize=new ResizeObserver(()=>{
-  limit=95-100*demo.offsetWidth/card.offsetWidth
-  updateButton()
- })
- comparisonSize.observe(card)
- comparisonSize.observe(demo)
+ let tween=0,intro=showIntro&&!reducedMotion.matches
  let sketch
  function stopSlide(){
   intro=false
@@ -1100,7 +1106,6 @@ function home(showIntro){
   divider.style.transform='translateX(calc('+v+'cqi - 50%))'
   const description=pct+'% wireframe, '+(100-pct)+'% working interface'
   if(slider.getAttribute('aria-valuetext')!==description)slider.setAttribute('aria-valuetext',description)
-  updateButton()
   labels.forEach(b=>{
    const pressed=String(Number(b.dataset.cut)===v)
    if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed)
@@ -1137,31 +1142,6 @@ function home(showIntro){
   e.preventDefault()
   slider.value=Number(slider.value)+byKey[e.key];move()
  })
- const hint=$('.try-hint span'),status=$('#saveStatus')
- const states={
-  idle:['Landscape series',hint.textContent],
-  saving:['Saving to collection…',''],
-  error:['Couldn’t save this print.','Try again.'],
-  saved:['In your collection','']
- }
- function render(state){
-  demo.dataset.state=state
-  demo.setAttribute('aria-disabled',String(state==='saving'||state==='saved'))
-  demo.innerHTML=buttonLabel(state)
-  status.textContent=states[state][0]
-  hint.textContent=states[state][1]
-  reset.hidden=state!=='error'&&state!=='saved'
-  if(!reducedMotion.matches){
-   status.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220})
-   if(state==='saved')demo.animate([{scale:'1',easing:'ease-in-out'},{scale:'1.045',easing:'ease-in-out'},{scale:'1'}],{duration:360})
-  }
- }
- demo.onclick=()=>{
-  const state=demo.dataset.state
-  if(state==='saving'||state==='saved')return
-  slideTo(0)
-  confirmedSave({render,savePrint:()=>new Promise((resolve,reject)=>setTimeout(state==='error'?resolve:reject,950))})
- }
- reset.onclick=()=>{render('idle');slideTo(37);slider.focus({preventScroll:true})}
+ mountBooking(slideTo)
 }
 home(!location.hash)
