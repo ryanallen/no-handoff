@@ -39,13 +39,14 @@ header .wrap{height:82px}
 .link{font-size:14px;letter-spacing:-.015em;gap:7px;font-weight:550;display:inline-flex;align-items:center}
 .stage{position:relative;isolation:isolate;display:grid;place-items:center;padding:54px 0 48px;margin-right:-4%}
 .stage:before{content:"";position:absolute;inset:-5% -2%;background:radial-gradient(circle,#a6a9c5 1px,transparent 1.2px) center/18px 18px;mask-image:radial-gradient(ellipse,#000 46%,transparent 74%),var(--well,linear-gradient(black,black));mask-composite:intersect;z-index:-1}
-.compare{width:76%;position:relative;--cut:37%;border-radius:18px;box-shadow:0 24px 50px -18px #2c315237,0 6px 13px -4px #2c315217,0 0 0 1px #23274626;background:white}
-.compare .scene{border-radius:inherit;overflow:hidden}
+.compare{width:76%;position:relative;--cut:37%;border-radius:18px;box-shadow:0 24px 50px -18px #2c315237,0 6px 13px -4px #2c315217,0 0 0 1px #23274626}
+/* Round the two canvases together so their edges never bleed through each other. */
+.compare .scene{position:relative;border-radius:inherit;-webkit-mask-image:linear-gradient(black,black);mask-image:linear-gradient(black,black)}
 .art{display:block;width:100%;height:auto;background:#eef1f4}
 
 .primary{border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:550;letter-spacing:-.02em;gap:8px;background:var(--blue);color:white;padding:12px 19px;min-width:108px;font-size:15px}
 
-.wire{position:absolute;inset:0;overflow:hidden;background:#fff;clip-path:inset(0 calc(100% - var(--cut)) 0 0);border-radius:inherit;pointer-events:none}
+.wire{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0);pointer-events:none}
 
 .compare{container-type:inline-size}
 

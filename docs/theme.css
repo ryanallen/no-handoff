@@ -44,7 +44,7 @@ header .appearance{margin-left:26px}
 [data-theme="dark"] :is(.action,.primary):hover{background-color:#425bf8}
 [data-theme="dark"] .stage::before{background-image:radial-gradient(circle,#484e68 1px,transparent 1.2px)}
 [data-theme="dark"] .wire canvas{filter:invert(1) hue-rotate(180deg) brightness(1.45) contrast(.85)}
-[data-theme="dark"] .compare{box-shadow:0 20px 54px -16px #0009,0 0 0 1px #ffffff29}
+[data-theme="dark"] .compare{box-shadow:0 20px 54px -16px #0009}
 [data-theme="dark"] .figurelabel:not(.right):not(:hover){color:var(--muted)}
 [data-theme="dark"] .providers .related-lesson{color:var(--muted)}
 [data-theme="dark"] .providers a .provider-logo img{filter:brightness(0) invert(1)}
