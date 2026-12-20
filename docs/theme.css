@@ -1,0 +1,54 @@
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141518;
+  --ink:#f5f4ef;
+  --blue:#91a6ff;
+  --muted:#b1b3be;
+  --rule:#383a42;
+  --mist:#252d4a;
+  --surface:#202126;
+  --field:#27292f;
+  --edge:#60636f;
+  --primary:#344df1;
+}
+.appearance{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;min-height:44px;min-width:44px;flex:none;border-radius:9px;
+  color:var(--ink);font:550 14px/1.1 var(--ui,Arial,sans-serif);letter-spacing:-.02em;
+}
+.appearance:empty{visibility:hidden}
+.appearance svg>*{display:none}
+[data-appearance="system"] .appearance .system,
+[data-appearance="light"] .appearance .light,
+[data-appearance="dark"] .appearance .dark{display:block}
+.appearance span{width:3.55em}
+.appearance::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.appearance select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;font-size:16px}
+.appearance:hover,.appearance:focus-within{color:var(--blue)}
+.appearance:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+header :is(.jump,.nav,#count){margin-left:auto}
+header .appearance{margin-left:26px}
+@media(max-width:1080px){
+  .appearance span,.appearance::after{display:none}
+  header .appearance{margin-left:8px;margin-right:-10px}
+}
+@media(max-width:480px){header .appearance{margin-left:2px}}
+
+[data-theme="dark"] :focus-visible{outline-color:var(--blue)}
+[data-theme="dark"] .intro{color:#cacbd2}
+[data-theme="dark"] .action,[data-theme="dark"] .primary,
+[data-theme="dark"] .mark-art svg,[data-theme="dark"] .knob{
+  background-color:var(--primary);color:white;
+}
+[data-theme="dark"] :is(.action,.primary):hover{background-color:#425bf8}
+[data-theme="dark"] .stage::before{background-image:radial-gradient(circle,#484e68 1px,transparent 1.2px)}
+[data-theme="dark"] .wire canvas{filter:invert(1) hue-rotate(180deg) brightness(1.45) contrast(.85)}
+[data-theme="dark"] .compare{box-shadow:0 20px 54px -16px #0009,0 0 0 1px #ffffff29}
+[data-theme="dark"] .figurelabel:not(.right):not(:hover){color:var(--muted)}
+[data-theme="dark"] .providers .related-lesson{color:var(--muted)}
+[data-theme="dark"] .providers a .provider-logo img{filter:brightness(0) invert(1)}
+[data-theme="dark"] .providers a:is(:hover,:focus-visible) .provider-logo img{filter:brightness(0) invert(1);opacity:1}
+[data-theme="dark"] #email{background:var(--surface);border-color:var(--edge)}
+[data-theme="dark"] #email::placeholder{color:var(--muted)}
+[data-theme="dark"] #status.error{color:#ff9988}
