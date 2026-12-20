@@ -345,7 +345,7 @@ function animateComparison(slider,move){
  let id=null,frame=0,last=0,offset=0,rect,w,h,x,y,rest,tail,v,speed,heat,angle,sw,sh,left,top
  function measure(){
   const bounds=canvas.getBoundingClientRect()
-  rect=card.querySelector('.illustration').getBoundingClientRect()
+  rect=card.getBoundingClientRect()
   w=rect.width;h=rect.height;sw=bounds.width;sh=bounds.height
   left=rect.left-bounds.left;top=rect.top-bounds.top
   const scale=Math.min(devicePixelRatio,2)
@@ -1053,39 +1053,6 @@ function mountProviders(){
   reducedMotion.removeEventListener('change',syncMotion)
  }
 }
-function mountBooking(slideTo){
- const choices=$('.booking-actions'),result=$('.booking-result')
- const book=$('#bookTime'),reset=$('#resetBooking')
- const status=$('#bookingStatus'),hint=$('.try-hint span')
- const instruction=hint.textContent
- const slots=choices.querySelectorAll('input')
- function clear(){
-  slots.forEach(slot=>slot.checked=false)
-  book.disabled=true
-  status.textContent=''
-  result.hidden=true
-  choices.hidden=false
-  hint.textContent=instruction
- }
- clear()
- choices.onchange=()=>{book.disabled=!choices.querySelector('input:checked')}
- book.onclick=()=>{
-  const time=choices.querySelector('input:checked')
-  if(!time)return
-  choices.hidden=true
-  result.hidden=false
-  status.textContent='Booked for Tuesday at '+time.value+'.'
-  hint.textContent='This is a practice booking.'
-  slideTo(0)
-  reset.focus({preventScroll:true})
-  if(!reducedMotion.matches)result.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230})
- }
- reset.onclick=()=>{
-  clear()
-  slideTo(37)
-  slots[0].focus({preventScroll:true})
- }
-}
 function home(showIntro){
  const plays=mountOutline()
  const painted=drawLandscape($('.scene canvas'))
@@ -1104,7 +1071,7 @@ function home(showIntro){
   wire.style.setProperty('--cut',v+'%')
   slider.style.setProperty('--offset',v+'cqi')
   divider.style.transform='translateX(calc('+v+'cqi - 50%))'
-  const description=pct+'% wireframe, '+(100-pct)+'% working interface'
+  const description=pct+'% wireframe, '+(100-pct)+'% illustration'
   if(slider.getAttribute('aria-valuetext')!==description)slider.setAttribute('aria-valuetext',description)
   labels.forEach(b=>{
    const pressed=String(Number(b.dataset.cut)===v)
@@ -1142,6 +1109,5 @@ function home(showIntro){
   e.preventDefault()
   slider.value=Number(slider.value)+byKey[e.key];move()
  })
- mountBooking(slideTo)
 }
 home(!location.hash)
