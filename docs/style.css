@@ -68,6 +68,13 @@ header .wrap{height:82px}
 .figurelabel.right{right:0;color:var(--blue)}
 .plus{position:absolute;color:#9295a2;font:20px var(--mono)}
 .p1,.p2{top:12%}.p3,.p4{bottom:10%}.p1,.p3{left:4%}.p2,.p4{right:4%}
+.course-project{border-top:1px solid var(--rule);display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:clamp(32px,5vw,78px);padding-block:clamp(36px,4vw,60px)}
+.course-project img{display:block;width:100%;height:auto;border-radius:14px;outline:1px solid var(--rule);outline-offset:-1px}
+.course-project h2{font-size:clamp(28px,2.7vw,40px);letter-spacing:-.05em;line-height:1.1;margin:10px 0 16px}
+.course-project p:not(.tag){color:var(--muted);font-size:clamp(16px,1.34vw,19px);letter-spacing:-.02em;line-height:1.55;margin:0 0 15px}
+.course-project a{display:inline-flex;gap:8px;align-items:center;color:var(--blue);font-size:16px;font-weight:600;letter-spacing:-.02em}
+.course-project a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:840px){.course-project{grid-template-columns:1fr;gap:22px}.course-project img{order:1}}
 .research{border-top:1px solid var(--rule);padding:28px 0 34px}
 .research h2{font-size:clamp(18px,1.5vw,22px);letter-spacing:-.04em;font-weight:600;text-align:center}
 .providers{margin-top:20px;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
