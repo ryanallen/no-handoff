@@ -399,7 +399,7 @@ function animateComparison(slider,move){
   const before=Math.min(y*.58,88),after=Math.min((h-y)*.58,88)
   const seam='M '+end+' 0 C '+end+' '+(y-before*.68)+' '+x+' '+(y-before)+' '+x+' '+y+
    ' C '+x+' '+(y+after)+' '+end+' '+(y+after*.68)+' '+end+' '+h
-  wire.style.clipPath='path("'+seam+' L 0 '+h+' L 0 0 Z")'
+  wire.style.clipPath='path("'+seam+' v 2 H 0 V 0 Z")'
   divider.style.setProperty('--lag',lag+'px')
   knob.style.top=(y+12)+'px'
   ctx.clearRect(-left,-top,sw,sh)

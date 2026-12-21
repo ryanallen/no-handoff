@@ -46,8 +46,9 @@ header .wrap{height:82px}
 
 .primary{border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:550;letter-spacing:-.02em;gap:8px;background:var(--blue);color:white;padding:12px 19px;min-width:108px;font-size:15px}
 
-.wire{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0);pointer-events:none}
+.wire{position:absolute;inset:0 0 -2px;background:#f7f8fc;clip-path:inset(0 calc(100% - var(--cut)) 0 0);pointer-events:none}
 
+[data-theme="dark"] .wire{background:#1a1c20}
 .compare{container-type:inline-size}
 
 .divider{position:absolute;pointer-events:none;left:0;width:2px;background:var(--blue);top:-12px;bottom:-12px;transform:translateX(calc(37cqi - 50%))}
