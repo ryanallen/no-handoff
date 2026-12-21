@@ -74,7 +74,7 @@ header .wrap{height:82px}
 .course-project p:not(.tag){color:var(--muted);font-size:clamp(16px,1.34vw,19px);letter-spacing:-.02em;line-height:1.55;margin:0 0 15px}
 .course-project a{display:inline-flex;gap:8px;align-items:center;color:var(--blue);font-size:16px;font-weight:600;letter-spacing:-.02em}
 .course-project a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:840px){.course-project{grid-template-columns:1fr;gap:22px}.course-project img{order:1}}
+@media(max-width:840px){.course-project{grid-template-columns:1fr;gap:22px}.course-project picture{order:1}}
 .research{border-top:1px solid var(--rule);padding:28px 0 34px}
 .research h2{font-size:clamp(18px,1.5vw,22px);letter-spacing:-.04em;font-weight:600;text-align:center}
 .providers{margin-top:20px;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
