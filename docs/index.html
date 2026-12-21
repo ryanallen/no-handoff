@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://no-handoff.com/">
   <link rel="icon" href="icon.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=forma">
+  <link rel="stylesheet" href="style.css?v=forma-light">
   <link rel="stylesheet" href="theme.css?v=contrast">
   <script defer src="app.js?v=mountains"></script>
 </head>
@@ -75,7 +75,11 @@
      </ul></div></div>
      </section>
     <section class="course-project" aria-labelledby="project-title">
-      <picture>
+      <picture class="forma-light">
+        <source media="(prefers-reduced-motion: reduce)" srcset="img/forma-light.png">
+        <img src="img/forma-light.gif" width="1200" height="652" loading="lazy" alt="A designer turns a flower petal blue in response to Jules’s comment and adjusts its curve with the pen tool.">
+      </picture>
+      <picture class="forma-dark">
         <source media="(prefers-reduced-motion: reduce)" srcset="img/forma.png">
         <img src="img/forma.gif" width="1200" height="652" loading="lazy" alt="A designer turns a flower petal blue in response to Jules’s comment and adjusts its curve with the pen tool.">
       </picture>
