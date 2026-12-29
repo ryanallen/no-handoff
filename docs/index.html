@@ -22,9 +22,9 @@
   <meta property="og:url" content="https://no-handoff.com/">
   <link rel="icon" href="icon.png">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=wire-edge">
+  <link rel="stylesheet" href="style.css?v=preview">
   <link rel="stylesheet" href="theme.css?v=contrast">
-  <script defer src="app.js?v=wire-edge"></script>
+  <script defer src="app.js?v=preview"></script>
 </head>
 <body>
   <header><div class="wrap flex between">
@@ -75,47 +75,53 @@
      </ul></div></div>
      </section>
     <section class="course-project" aria-labelledby="project-title">
-      <picture class="forma-light">
-        <source media="(prefers-reduced-motion: reduce)" srcset="img/forma-light.png">
-        <img src="img/forma-light.gif" width="1200" height="652" loading="lazy" alt="A designer turns a flower petal blue in response to Jules’s comment and adjusts its curve with the pen tool.">
-      </picture>
-      <picture class="forma-dark">
-        <source media="(prefers-reduced-motion: reduce)" srcset="img/forma.png">
-        <img src="img/forma.gif" width="1200" height="652" loading="lazy" alt="A designer turns a flower petal blue in response to Jules’s comment and adjusts its curve with the pen tool.">
-      </picture>
+      <video class="forma-light" width="1200" height="652" muted loop playsinline preload="none" poster="img/forma-light.png" data-src="img/forma-light.mp4" aria-label="A designer turns a flower petal blue in response to Jules’s comment and adjusts its curve with the pen tool."></video>
+      <video class="forma-dark" width="1200" height="652" muted loop playsinline preload="none" poster="img/forma.png" data-src="img/forma.mp4" aria-label="A designer turns a flower petal blue in response to Jules’s comment and adjusts its curve with the pen tool."></video>
       <div>
         <p class="tag">Your project</p>
         <h2 id="project-title">Build your own design canvas</h2>
         <p>You’ll build a whiteboard for working HTML prototypes. Put two designs side by side, tweak them and share one link for feedback.</p>
-        <p>Teach your AI to turn the comments you approve into development tickets. Save those instructions as a skill for your next project.</p>
+        <p>Pick a comment and have your AI turn it into a ticket. You’ll see how to check the fix, publish it and roll it back if something goes wrong.</p>
         <a href="https://ryanallen.com/design-canvas/play/" target="_blank" rel="noopener noreferrer">Try Design Canvas <span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section class="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Do I need coding experience?</h2>
-      <p>No. You’ll start with an empty folder. Your AI will make two sample pages so you have something to try in the editor you build.</p>
+      <p>No. You’ll name your app, make a folder and save a private copy on GitHub. The walkthroughs show you where to click on Windows, Mac, Linux or Chromebook.</p>
     </section>
     <section class="experience" aria-labelledby="takeaway-title">
       <h2 id="takeaway-title">What do I get to keep?</h2>
       <p>Your canvas, your design system in Storybook and the AI skills you write. If your components are in Figma, you’ll use Figma Bridge to help move them over.</p>
     </section>
     <section id="outline" aria-labelledby="heading">
-      <div class="heading flex between"><h2 id="heading">Course outline</h2><span>6 courses · 68 lessons</span></div>
+      <div class="heading flex between"><h2 id="heading">Course outline</h2><span>6 courses · 14 chapters · 82 lessons</span></div>
       <details>
-        <summary data-art="chapter-1"><span>Foundations</span><small>7 lessons</small></summary>
+        <summary data-art="chapter-1"><span>Foundations</span><small>19 lessons</small></summary>
         <ol start="1">
-          <li>Start a new project</li>
+          <li>Name your app</li>
+          <li>Make your project folder</li>
+          <li>Meet GitHub</li>
+          <li>Put your folder on GitHub</li>
           <li>Choose your AI agents</li>
+          <li>See what an agent does</li>
           <li>Choose your agent harness</li>
           <li>Open your project folder</li>
+          <li>Choose where to track tickets</li>
           <li>Write your first ticket</li>
-          <li>Create a repository</li>
+          <li>Keep a local copy of your ticket</li>
+          <li>Check what your AI actually read</li>
+          <li>Add a related ticket</li>
+          <li>Build a local ticket wiki</li>
+          <li>Save your first version</li>
           <li>Give your agent project instructions</li>
+          <li>Test your wiki in a fresh chat</li>
+          <li>Keep your local wiki in sync</li>
+          <li>Check your refreshed wiki</li>
         </ol>
       </details>
       <details>
         <summary data-art="chapter-2"><span>Product management</span><small>4 lessons</small></summary>
-        <ol start="8">
+        <ol start="20">
           <li>Define the opportunity</li>
           <li>Set business goals</li>
           <li>Write a product brief</li>
@@ -124,7 +130,7 @@
       </details>
       <details>
         <summary data-art="chapter-3"><span>Product design</span><small>20 lessons</small></summary>
-        <ol start="12">
+        <ol start="24">
           <li>Interview users</li>
           <li>Map the current experience</li>
           <li>Find the root cause</li>
@@ -148,8 +154,8 @@
         </ol>
       </details>
       <details>
-        <summary data-art="chapter-22"><span>Engineering</span><small>15 lessons</small></summary>
-        <ol start="32">
+        <summary data-art="chapter-22"><span>Engineering</span><small>16 lessons</small></summary>
+        <ol start="44">
           <li>Choose a tech stack</li>
           <li>Plan the architecture</li>
           <li>Break the work into tickets</li>
@@ -159,6 +165,7 @@
           <li>Build the component library</li>
           <li>Export a review copy</li>
           <li>Collect feedback</li>
+          <li>Try your pins</li>
           <li>Handle errors and edge cases</li>
           <li>Measure how people use the product</li>
           <li>Test the complete user flow</li>
@@ -168,11 +175,12 @@
         </ol>
       </details>
       <details>
-        <summary data-art="chapter-4"><span>Launch and measurement</span><small>8 lessons</small></summary>
-        <ol start="47">
+        <summary data-art="chapter-4"><span>Launch and measurement</span><small>9 lessons</small></summary>
+        <ol start="60">
           <li>Set release criteria</li>
           <li>Plan a rollback</li>
           <li>Publish the first version</li>
+          <li>Repeat your timed edit</li>
           <li>Watch someone use it</li>
           <li>Measure results against your goals</li>
           <li>Investigate where users drop off</li>
@@ -182,7 +190,7 @@
       </details>
       <details>
         <summary data-art="chapter-5"><span>Automation</span><small>14 lessons</small></summary>
-        <ol start="55">
+        <ol start="69">
           <li>Identify work worth automating</li>
           <li>Write your own skill</li>
           <li>Test when the skill runs</li>

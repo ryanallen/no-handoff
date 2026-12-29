@@ -110,13 +110,13 @@ function landscape(canvas,wire=false,edges){
   c.putImageData(im,0,0)
  }
 }
-function renderLandscape(wire){
+function renderLandscape(){
  const source=document.createElement('canvas')
- landscape(source,wire,wire?ridges:null)
+ landscape(source,false)
  return source
 }
 async function prepareMountain(){
- if(!window.Worker||!window.OffscreenCanvas)return renderLandscape(false)
+ if(!window.Worker||!window.OffscreenCanvas)return renderLandscape()
  const code=landscape.toString()+'\n'+`
   const canvas=new OffscreenCanvas(1500,810)
   landscape(canvas)
@@ -131,18 +131,19 @@ async function prepareMountain(){
    worker.onerror=e=>{e.preventDefault();reject(e)}
   })
  }catch{
-  return renderLandscape(false)
+  return renderLandscape()
  }finally{
   worker?.terminate()
   URL.revokeObjectURL(url)
  }
 }
-let mountain,wireframe
-if(['','#course','#outline'].includes(location.hash))mountain=prepareMountain()
-async function drawLandscape(canvas,wire=false){
+const mountain=prepareMountain()
+async function drawLandscape(canvas){
  canvas.width=1500;canvas.height=810
- const source=wire?(wireframe??=renderLandscape(true)):await (mountain??=prepareMountain())
- if(canvas.isConnected)canvas.getContext('2d').drawImage(source,0,0)
+ const source=await mountain
+ if(!canvas.isConnected)return
+ canvas.getContext('2d').drawImage(source,0,0)
+ source.close?.()
 }
 
 function stackPath(t,angle=0){
@@ -504,11 +505,14 @@ window.addEventListener('DOMContentLoaded',drawMark)
 function sketchBlueprint(card){
  const wire=card.querySelector('.wire'),art=wire.querySelector('canvas')
  const sheet=document.createElement('canvas')
- sheet.width=1500;sheet.height=810
+ // Only the moving sketch needs a new bitmap each frame.
+ const scale=Math.min(1,(card.clientWidth||1500)*devicePixelRatio/1500)
+ sheet.width=Math.ceil(1500*scale);sheet.height=Math.ceil(810*scale)
  sheet.className='sketch art'
  wire.append(sheet)
  card.classList.add('drafting')
- const ctx=sheet.getContext('2d')
+ const ctx=sheet.getContext('2d',{alpha:false})
+ ctx.scale(sheet.width/1500,sheet.height/810)
  const strokes=ridges.map(points=>{
   const path=new Path2D()
   points.forEach(([x,y])=>path.lineTo(x,y))
@@ -549,12 +553,13 @@ function sketchBlueprint(card){
   })
   ctx.fillStyle='#192ff3'
   for(const {x,y,dx,dy,delay} of dots){
+   if(p<=delay||p>=delay+1/1.55)continue
    const t=ease((p-delay)*1.55)
    ctx.globalAlpha=Math.sin(t*Math.PI)*.72
    ctx.beginPath();ctx.arc(x+dx*(1-t),y+dy*(1-t),4,0,Math.PI*2);ctx.fill()
   }
   ctx.globalAlpha=ease((p-.73)*3.8)
-  ctx.drawImage(art,0,0)
+  if(ctx.globalAlpha>0)ctx.drawImage(art,0,0)
   ctx.globalAlpha=1
   frame=requestAnimationFrame(draw)
  }
@@ -705,7 +710,7 @@ function assembleHeadline(title,animate){
   pen.clearRect(0,0,width,height)
   for(const row of rows){
    const p=(elapsed-row.delay)/940
-   if(p<0||p>1)continue
+   if(p<0||p>=.96)continue
    const fade=1-ease((p-.58)/.38)
    pen.strokeStyle='#2548c0';pen.lineWidth=.85
    pen.globalAlpha=.58*fade*ease(p/.45)
@@ -835,7 +840,7 @@ function courseMotion(intro,plays){
    observer.unobserve(el)
    el.classList.remove('waiting')
    const delay=index++*75+(hero.classList.contains('assembling')&&scrollY<10?760:0)
-   const shape=el.querySelector('.shape')
+   const shape=el.querySelector('svg.shape')
    if(shape){
     shape.querySelectorAll('g>*').forEach((strand,n)=>{
      const len=strand.getTotalLength()+1
@@ -856,13 +861,13 @@ function courseMotion(intro,plays){
  function shift(){
   frame=0
   const distance=Math.min(scrollY,hero.offsetHeight)
-  stage.style.setProperty('--drift',(distance*.14).toFixed(1)+'px')
   // Play one forward loop as a chapter crosses the middle of the screen.
   const middle=innerHeight*.5
   const next=chapters.find(summary=>{
    const rect=summary.getBoundingClientRect()
    return rect.top<=middle&&rect.bottom>middle
   })
+  stage.style.setProperty('--drift',(distance*.14).toFixed(1)+'px')
   if(next&&next!==centered)plays.get(next)()
   centered=next
  }
@@ -886,12 +891,28 @@ function courseMotion(intro,plays){
  reducedMotion.addEventListener('change',reset,{signal})
  return ()=>{events.abort();reset()}
 }
-function mountOutline(){
+// Reserve each icon's space and build its paths as the outline approaches.
+function prepareOutline(){
  const plays=new Map()
+ const init=new WeakMap()
+ function ready(summary){
+  if(!init.has(summary)){
+   summary.firstElementChild.outerHTML=shape(summary.dataset.art)
+   init.set(summary,shapeMotion(summary))
+  }
+  return init.get(summary)
+ }
+ const near=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)if(isIntersecting){
+   near.unobserve(target)
+   ready(target)
+  }
+ },{rootMargin:'500px'})
  for(const summary of document.querySelectorAll('#outline summary')){
-  summary.insertAdjacentHTML('afterbegin',shape(summary.dataset.art))
-  const play=shapeMotion(summary)
+  summary.insertAdjacentHTML('afterbegin','<span class="shape" aria-hidden="true"></span>')
+  const play=()=>ready(summary)()
   plays.set(summary,play)
+  near.observe(summary)
   const course=summary.parentElement
   const list=course.querySelector('ol')
   let animation
@@ -1053,10 +1074,39 @@ function mountProviders(){
   reducedMotion.removeEventListener('change',syncMotion)
  }
 }
+function mountPreview(){
+ const previews=document.querySelectorAll('.course-project video')
+ const inView=new Set()
+ function sync(){
+  for(const video of previews){
+   if(document.hidden||reducedMotion.matches||!inView.has(video)){
+    video.pause()
+    if(reducedMotion.matches&&video.hasAttribute('src')){
+     video.removeAttribute('src')
+     video.load()
+    }
+    continue
+   }
+   if(!video.hasAttribute('src'))video.src=video.dataset.src
+   video.play().catch(()=>{})
+  }
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting&&entry.intersectionRatio>0)inView.add(entry.target)
+   else inView.delete(entry.target)
+  }
+  sync()
+ },{threshold:.01})
+ previews.forEach(video=>observer.observe(video))
+ reducedMotion.addEventListener('change',sync)
+ document.addEventListener('visibilitychange',sync)
+}
 function home(showIntro){
- const plays=mountOutline()
+ mountPreview()
+ const plays=prepareOutline()
  const painted=drawLandscape($('.scene canvas'))
- drawLandscape($('.wire canvas'),true)
+ landscape($('.wire canvas'),true,ridges)
  const slider=$('.slider'),card=$('.compare')
  const labels=card.querySelectorAll('.figurelabel'),wire=card.querySelector('.wire'),divider=card.querySelector('.divider')
  let tween=0,intro=showIntro&&!reducedMotion.matches
