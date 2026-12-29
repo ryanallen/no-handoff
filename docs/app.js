@@ -33,6 +33,10 @@ form.onsubmit = async event => {
 }
 
 const $=s=>document.querySelector(s)
+// Read the preference once per change, outside the frame callbacks.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
+let reduceMotion=motionPreference.matches
+motionPreference.addEventListener('change',event=>{reduceMotion=event.matches})
 const ridges=[]
 function landscape(canvas,wire=false,edges){
  const w=1500,h=810,c=canvas.getContext('2d')
@@ -339,7 +343,6 @@ function animateComparison(slider,move){
  const card=slider.closest('.compare'),stage=card.parentElement
  const wire=card.querySelector('.wire'),divider=card.querySelector('.divider'),knob=divider.firstElementChild
  const canvas=stage.querySelector('.effects'),ctx=canvas.getContext('2d')
- const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n))
  const ink=getComputedStyle(card).getPropertyValue('--blue').trim()
  const pixels=[]
@@ -383,7 +386,7 @@ function animateComparison(slider,move){
   if(pixels.length>210)pixels.splice(0,pixels.length-210)
  }
  function draw(now){
-  if(!card.isConnected||reduce.matches){finish();return}
+  if(!card.isConnected||reduceMotion){finish();return}
   const dt=clamp((now-last)/1000,.001,.035)
   last=now
   if(id===null)y+=(rest-y)*(1-Math.exp(-18*dt))
@@ -443,7 +446,7 @@ function animateComparison(slider,move){
   y=clamp(e.clientY-rect.top,12,h-12)
   slider.value=(100*x/w).toFixed(2)
   move()
-  if(!reduce.matches){
+  if(!reduceMotion){
    speed=Math.max(speed,Math.min(1,Math.hypot(x-prev,y-oldY)/25))
    spray(prev,x,oldY)
   }
@@ -458,7 +461,7 @@ function animateComparison(slider,move){
   x=w*Number(slider.value)/100;offset=e.clientX-rect.left-x
   y=clamp(e.clientY-rect.top,12,h-12)
   card.classList.add('pulling')
-  if(!reduce.matches){
+  if(!reduceMotion){
    card.classList.add('bending')
    if(!frame){
     tail=x;v=0;speed=0;angle=0;heat=0
@@ -479,15 +482,14 @@ function animateComparison(slider,move){
  slider.onblur=()=>slider.classList.remove('pointer-focus')
  return finish
 }
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function drawMark(){
  const brand=$('.brand'),trace=brand.querySelector('path'),tip=brand.querySelector('g')
- if(reducedMotion.matches||brand.classList.contains('drawing'))return
+ if(reduceMotion||brand.classList.contains('drawing'))return
  const length=trace.getTotalLength(),start=performance.now()
  brand.classList.add('drawing')
  function frame(now){
   const p=Math.min(1,Math.max(0,(now-start)/1040))
-  if(p===1||reducedMotion.matches){brand.classList.remove('drawing');return}
+  if(p===1||reduceMotion){brand.classList.remove('drawing');return}
   const distance=length*(1-Math.cos(Math.PI*p))/2
   trace.style.strokeDasharray=distance+' '+length
   const point=trace.getPointAtLength(distance),prev=trace.getPointAtLength(Math.max(0,distance-1))
@@ -534,7 +536,7 @@ function sketchBlueprint(card){
  }
  function draw(now){
   const p=Math.max(0,(now-start)/1060)
-  if(p>=1||!card.isConnected||reducedMotion.matches){clear();return}
+  if(p>=1||!card.isConnected||reduceMotion){clear();return}
   const ease=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(t,1)))
   ctx.fillStyle='#f5f7fb';ctx.fillRect(0,0,1500,810)
   ctx.beginPath()
@@ -611,7 +613,7 @@ function originalMotion(summary){
  }
  function tick(now){
   start??=now
-  if(!svg.isConnected||reducedMotion.matches||(now-start>=duration&&!hovered&&!focused)){
+  if(!svg.isConnected||reduceMotion||(now-start>=duration&&!hovered&&!focused)){
    if(name==='ribbon'||name==='stack')draw(0)
    else lines.forEach(line=>line.removeAttribute('transform'))
    frame=0
@@ -624,7 +626,7 @@ function originalMotion(summary){
   frame=requestAnimationFrame(tick)
  }
  function play(){
-  if(!frame&&!reducedMotion.matches)frame=requestAnimationFrame(tick)
+  if(!frame&&!reduceMotion)frame=requestAnimationFrame(tick)
  }
  summary.onpointermove=e=>{if(e.pointerType==='mouse'&&!hovered){hovered=true;play()}}
  summary.onpointerleave=()=>{hovered=false}
@@ -643,7 +645,7 @@ function shapeMotion(summary){
  }
  function tick(now){
   start??=now
-  if(!svg.isConnected||reducedMotion.matches||(now-start>=duration&&!hovered&&!focused)){
+  if(!svg.isConnected||reduceMotion||(now-start>=duration&&!hovered&&!focused)){
    draw(0)
    frame=0
    start=undefined
@@ -655,7 +657,7 @@ function shapeMotion(summary){
   frame=requestAnimationFrame(tick)
  }
  function play(){
-  if(!frame&&!reducedMotion.matches)frame=requestAnimationFrame(tick)
+  if(!frame&&!reduceMotion)frame=requestAnimationFrame(tick)
  }
  summary.onpointermove=e=>{if(e.pointerType==='mouse'&&!hovered){hovered=true;play()}}
  summary.onpointerleave=()=>{hovered=false}
@@ -777,11 +779,11 @@ function animatePeriod(line,signal){
  }
  function sync(){
   stop()
-  if(visible&&!document.hidden&&!reducedMotion.matches)timer=setTimeout(bloom,2400)
+  if(visible&&!document.hidden&&!reduceMotion)timer=setTimeout(bloom,2400)
  }
  const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
  view.observe(line)
- reducedMotion.addEventListener('change',sync,{signal})
+ motionPreference.addEventListener('change',sync,{signal})
  document.addEventListener('visibilitychange',sync,{signal})
  signal.addEventListener('abort',()=>{view.disconnect();stop()},{once:true})
 }
@@ -832,7 +834,7 @@ function courseMotion(intro,plays){
  }
  const heading=outline.querySelector('.heading')
  const observer=new IntersectionObserver(entries=>{
-  if(reducedMotion.matches)return
+  if(reduceMotion)return
   let index=0
   for(const item of entries){
    if(!item.isIntersecting)continue
@@ -853,7 +855,7 @@ function courseMotion(intro,plays){
   }
  },{threshold:.05})
  const targets=[heading,...chapters]
- if(!reducedMotion.matches)for(const target of targets){
+ if(!reduceMotion)for(const target of targets){
   target.classList.add('waiting')
   observer.observe(target)
  }
@@ -872,7 +874,7 @@ function courseMotion(intro,plays){
   centered=next
  }
  function scroll(){
-  if(!frame&&!reducedMotion.matches)frame=requestAnimationFrame(shift)
+  if(!frame&&!reduceMotion)frame=requestAnimationFrame(shift)
  }
  window.addEventListener('scroll',scroll,{passive:true,signal})
  const initialWidth=hero.offsetWidth
@@ -888,7 +890,7 @@ function courseMotion(intro,plays){
   for(const motion of motions)motion.cancel()
   motions.clear()
  }
- reducedMotion.addEventListener('change',reset,{signal})
+ motionPreference.addEventListener('change',reset,{signal})
  return ()=>{events.abort();reset()}
 }
 // Reserve each icon's space and build its paths as the outline approaches.
@@ -918,7 +920,7 @@ function prepareOutline(){
   let animation
   summary.onclick=e=>{
    play()
-   if(reducedMotion.matches)return
+   if(reduceMotion)return
    e.preventDefault()
    const opening=!course.open||course.hasAttribute('data-closing')
    const start=course.open?list.getBoundingClientRect().height:0
@@ -947,7 +949,7 @@ function mountProviders(){
  let width=0,x=0,speed=0,pointer=null,lastX,lastMove,paused=false,visible=false,job=0,previous
  let origin=0,dragged=false
  let hovering=false,keyboardFocus=false
- const drift=()=>hovering||keyboardFocus||paused||reducedMotion.matches?0:32
+ const drift=()=>hovering||keyboardFocus||paused||reduceMotion?0:32
  function paint(){
   if(!width)return
   x=((x%width)+width)%width
@@ -964,7 +966,7 @@ function mountProviders(){
  updateSize()
  function tick(now){
   job=0
-  if(paused||keyboardFocus||reducedMotion.matches||pointer!==null||!visible){speed=0;return}
+  if(paused||keyboardFocus||reduceMotion||pointer!==null||!visible){speed=0;return}
   const dt=Math.min(.05,Math.max(0,(now-previous)/1000))
   previous=now
   // Exponential drag keeps the same coasting distance at different refresh rates.
@@ -990,7 +992,7 @@ function mountProviders(){
   run()
  }
  syncMotion()
- reducedMotion.addEventListener('change',syncMotion)
+ motionPreference.addEventListener('change',syncMotion)
  function hoverLink(e){
   if(e.pointerType!=='mouse'||pointer!==null)return
   const over=e.type!=='pointerleave'&&!!e.target.closest('a')
@@ -1035,7 +1037,7 @@ function mountProviders(){
   pointer=null
   frame.classList.remove('dragging')
   hovering=e.pointerType==='mouse'&&!!document.elementFromPoint(e.clientX,e.clientY)?.closest('.providers a')
-  if(e.type!=='pointerup'||reducedMotion.matches||paused)speed=drift()
+  if(e.type!=='pointerup'||reduceMotion||paused)speed=drift()
   else speed*=Math.exp(-Math.max(0,e.timeStamp-lastMove-24)/45)
   run()
  }
@@ -1071,17 +1073,18 @@ function mountProviders(){
   view.disconnect()
   resize.disconnect()
   cancelAnimationFrame(job)
-  reducedMotion.removeEventListener('change',syncMotion)
+  motionPreference.removeEventListener('change',syncMotion)
  }
 }
 function mountPreview(){
  const previews=document.querySelectorAll('.course-project video')
+ const threshold=.18
  const inView=new Set()
  function sync(){
   for(const video of previews){
-   if(document.hidden||reducedMotion.matches||!inView.has(video)){
+   if(document.hidden||reduceMotion||!inView.has(video)){
     video.pause()
-    if(reducedMotion.matches&&video.hasAttribute('src')){
+    if(reduceMotion&&video.hasAttribute('src')){
      video.removeAttribute('src')
      video.load()
     }
@@ -1093,13 +1096,13 @@ function mountPreview(){
  }
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
-   if(entry.isIntersecting&&entry.intersectionRatio>0)inView.add(entry.target)
+   if(entry.isIntersecting&&entry.intersectionRatio>=threshold)inView.add(entry.target)
    else inView.delete(entry.target)
   }
   sync()
- },{threshold:.01})
+ },{threshold})
  previews.forEach(video=>observer.observe(video))
- reducedMotion.addEventListener('change',sync)
+ motionPreference.addEventListener('change',sync)
  document.addEventListener('visibilitychange',sync)
 }
 function home(showIntro){
@@ -1109,7 +1112,7 @@ function home(showIntro){
  landscape($('.wire canvas'),true,ridges)
  const slider=$('.slider'),card=$('.compare')
  const labels=card.querySelectorAll('.figurelabel'),wire=card.querySelector('.wire'),divider=card.querySelector('.divider')
- let tween=0,intro=showIntro&&!reducedMotion.matches
+ let tween=0,intro=showIntro&&!reduceMotion
  let sketch
  function stopSlide(){
   intro=false
@@ -1136,7 +1139,7 @@ function home(showIntro){
   const from=Number(slider.value),start=performance.now()
   function step(now){
    if(!card.isConnected)return
-   const t=reducedMotion.matches?1:Math.min(1,(now-start)/duration)
+   const t=reduceMotion?1:Math.min(1,(now-start)/duration)
    slider.value=from+(to-from)*(1-(1-t)**3)
    move()
    tween=t<1?requestAnimationFrame(step):0
